@@ -174,11 +174,11 @@
   /* === SALE paper (كما في أداة البيع) === */
   table.pt{width:100%;border-collapse:collapse}
   table.pt td{padding:0}
-  .pt-head td{padding:14px 16mm 4px!important}
+  .pt-head>tr>td{padding:14px 16mm 4px!important}
   .pt-head .logo-row{direction:ltr;text-align:left}
   .pt-head img{height:13mm}
-  .pt-body td{padding:0 16mm!important}
-  .pt-foot td{height:12mm}
+  .pt-body>tr>td{padding:0 16mm!important}
+  .pt-foot>tr>td{height:12mm}
   .doc{font-family:Arial,"Segoe UI",Tahoma,sans-serif;font-size:11pt;line-height:1.5;color:#000}
   .doc .d-title{text-align:center;font-weight:700;font-size:15pt;margin:2px 0 10px}
   .doc .d-h{text-align:center;font-weight:700;text-decoration:underline;margin:9px 0 2px;break-after:avoid;page-break-after:avoid}
@@ -186,6 +186,15 @@
   .doc .d-sig{width:100%;border-collapse:collapse;margin-top:16px;break-inside:avoid;page-break-inside:avoid}
   .doc .d-sig td{width:50%;text-align:center;vertical-align:top;padding:2px 6px!important}
   .doc .d-sig p{margin:0 0 7px}
+  .doc .bil.sbil{font-size:inherit;margin-top:6px}
+  .doc .bil.sbil td{padding:5px 8px;line-height:1.55}
+  .doc .bil.sbil td.en{direction:ltr;text-align:justify}
+  .doc .bil.sbil td.ar{text-align:justify}
+  .doc .bil.sbil .bh{text-align:center;font-weight:700;text-decoration:underline;margin:0 0 3px}
+  .doc .bil.sbil p{margin:0 0 4px}
+  .doc .d-title .en{display:block;font-size:12.5pt;margin-top:2px}
+  .doc .d-sig .en{direction:ltr}
+  #saleForm .enf{display:none} #saleForm.bi .enf{display:block}
 
   /* === RENT paper (منقولة كما هي من أداة الإيجار) === */
   .pgt{width:100%;max-width:860px;margin:0 auto;border-collapse:collapse;background:#fff}
@@ -237,8 +246,8 @@
     .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
     .row-inline{flex-wrap:wrap}
     .paper-wrap{max-height:none;overflow:auto;padding:8px}
-    .pt-head td{padding:12px 16px 4px!important}
-    .pt-body td{padding:0 16px!important}
+    .pt-head>tr>td{padding:12px 16px 4px!important}
+    .pt-body>tr>td{padding:0 16px!important}
     .pt-head img{height:40px}
     .doc{font-size:10.5pt}
     .pv-head{flex-wrap:wrap}
@@ -263,9 +272,9 @@
     #printHost{display:block!important}
     .paper{box-shadow:none;max-width:none;margin:0}
     /* sale */
-    .pt-head td{padding:10mm 18mm 3mm!important}
-    .pt-body td{padding:0 18mm!important}
-    .pt-foot td{height:14mm}
+    .pt-head>tr>td{padding:10mm 18mm 3mm!important}
+    .pt-body>tr>td{padding:0 18mm!important}
+    .pt-foot>tr>td{height:14mm}
     .doc{font-size:11pt}
     /* rent — كما هي */
     .pgt{max-width:none;box-shadow:none;border-radius:0}
@@ -587,6 +596,9 @@
             <div class="f"><label>تاريخ التحرير</label><input type="date" id="sl_date"></div>
             <div class="f"><label>اليوم <i>(تلقائي)</i></label><input id="sl_weekday" readonly></div>
             <div class="f"><label>المحكمة المختصة</label><input id="sl_court"></div>
+            <div class="f"><label>لغة العقد</label>
+              <select id="sl_lang"><option value="ar">عربي</option><option value="bi">عربي / إنجليزي</option></select></div>
+            <div class="f enf"><label>المحكمة بالإنجليزي</label><input id="sl_courtEn" dir="ltr" placeholder="New Cairo"></div>
           </div>
         </div>
         <div class="card">
@@ -597,6 +609,9 @@
             <div class="f"><label>رقم قومي / جواز سفر</label><input id="sl_sId" inputmode="numeric"></div>
             <div class="f"><label>التليفون <i>(اختياري)</i></label><input id="sl_sPhone" inputmode="tel"></div>
             <div class="f full"><label>محل الإقامة</label><input id="sl_sAddr"></div>
+            <div class="f enf"><label>Name <i>(بالإنجليزي — زي الباسبور)</i></label><input id="sl_sNameEn" dir="ltr"></div>
+            <div class="f enf"><label>Nationality</label><input id="sl_sNatEn" dir="ltr" placeholder="Egyptian"></div>
+            <div class="f full enf"><label>Address <i>(بالإنجليزي)</i></label><input id="sl_sAddrEn" dir="ltr"></div>
           </div>
         </div>
         <div class="card">
@@ -607,6 +622,9 @@
             <div class="f"><label>رقم قومي / جواز سفر</label><input id="sl_bId" inputmode="numeric"></div>
             <div class="f"><label>التليفون <i>(اختياري)</i></label><input id="sl_bPhone" inputmode="tel"></div>
             <div class="f full"><label>محل الإقامة</label><input id="sl_bAddr"></div>
+            <div class="f enf"><label>Name <i>(بالإنجليزي — زي الباسبور)</i></label><input id="sl_bNameEn" dir="ltr"></div>
+            <div class="f enf"><label>Nationality</label><input id="sl_bNatEn" dir="ltr" placeholder="Egyptian"></div>
+            <div class="f full enf"><label>Address <i>(بالإنجليزي)</i></label><input id="sl_bAddrEn" dir="ltr"></div>
           </div>
         </div>
         <div class="card">
@@ -625,6 +643,9 @@
             <div class="f"><label>المطبخ</label><input id="sl_uKit" inputmode="numeric"></div>
             <div class="f"><label>الصالة</label><input id="sl_uHall" inputmode="numeric"></div>
             <div class="f full"><label>العنوان التفصيلي <i>(المدينة/المنطقة — اختياري)</i></label><input id="sl_uLoc"></div>
+            <div class="f enf"><label>Compound <i>(بالإنجليزي)</i></label><input id="sl_compoundEn" dir="ltr" placeholder="تلقائي للكمبوندات المعروفة"></div>
+            <div class="f enf"><label>Floor <i>(بالإنجليزي)</i></label><input id="sl_uFloorEn" dir="ltr" placeholder="3rd"></div>
+            <div class="f full enf"><label>Detailed address <i>(بالإنجليزي — اختياري)</i></label><input id="sl_uLocEn" dir="ltr"></div>
           </div>
           <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;align-items:end">
             <label class="chk"><input type="checkbox" id="sl_uShare"> يشمل البيع الحصة الشائعة في الأرض والأجزاء المشتركة</label>
@@ -638,6 +659,7 @@
             <div class="f" id="sl_depWrap"><label id="sl_depLbl">العربون</label><input id="sl_dep" inputmode="decimal"><div class="words" id="sl_wDep"></div></div>
             <div class="f" id="sl_remWrap"><label>الباقي <i>(تلقائي)</i></label><input id="sl_rem" readonly><div class="words" id="sl_wRem"></div></div>
             <div class="f" id="sl_deadWrap"><label>مهلة سداد الباقي <i>(نص حر)</i></label><input id="sl_deadline" placeholder="مثال: 30 يومًا من تاريخه / 31-12-2026"></div>
+            <div class="f enf" id="sl_deadEnWrap"><label>Balance deadline <i>(بالإنجليزي)</i></label><input id="sl_deadlineEn" dir="ltr" placeholder="within 30 days / 31-12-2026"></div>
             <div class="f"><label>الشرط الجزائي</label><input id="sl_pen" inputmode="decimal"><div class="words" id="sl_wPen"></div></div>
           </div>
           <div id="sl_paidWrap" style="margin-top:10px">
@@ -1586,9 +1608,10 @@ const Sale=(function(){
 
 
   const FIELDS=['date','court','sName','sNat','sId','sPhone','sAddr','bName','bNat','bId','bPhone','bAddr',
-    'uNo','uFloor','uArea','uRooms','uBaths','uKit','uHall','uLoc','ownerDocDate','price','dep','deadline','pen'];
+    'uNo','uFloor','uArea','uRooms','uBaths','uKit','uHall','uLoc','ownerDocDate','price','dep','deadline','pen',
+    'lang','courtEn','sNameEn','sNatEn','sAddrEn','bNameEn','bNatEn','bAddrEn','compoundEn','uFloorEn','uLocEn','deadlineEn'];
   const CHECKS=['uShare','fullPaid','witnesses'];
-  const DEFAULTS={type:'waad',court:'القاهرة الجديدة',sNat:'مصري',bNat:'مصري',uKit:'1',uHall:'1',uShare:true,fullPaid:true,witnesses:true,compound:''};
+  const DEFAULTS={type:'waad',lang:'ar',court:'القاهرة الجديدة',courtEn:'New Cairo',sNat:'مصري',bNat:'مصري',sNatEn:'Egyptian',bNatEn:'Egyptian',uKit:'1',uHall:'1',uShare:true,fullPaid:true,witnesses:true,compound:''};
   const PRESETS=['فيليدج','ميفيدا','بورتو'];
   const E=k=>$('sl_'+k);
   let stype='waad';
@@ -1611,6 +1634,7 @@ const Sale=(function(){
   function fill(d){
     d=Object.assign({},DEFAULTS,d);
     FIELDS.forEach(k=>E(k).value = d[k]!==undefined && d[k]!==null ? d[k] : '');
+    if(E('lang').value!=='bi') E('lang').value='ar';
     CHECKS.forEach(k=>E(k).checked=!!d[k]);
     setType(d.type); setCompound(d.compound);
     syncUI();
@@ -1631,11 +1655,13 @@ const Sale=(function(){
     if(n===null||n===undefined) return `${DOTS} جنيه (فقط ${DOTS} جنيه مصري لا غير)`;
     return `${fmtNum(n)} جنيه (فقط ${tafqit(n)} جنيه مصري لا غير)`;
   }
-  function partyRuns(ord,p,role){
+  function partyRuns(ord,p,role,ordEn,roleEn){
     // bold on the name only
     const l1=[[`${ord}: السيد/ `,false],[V(p.name),true],[` — الجنسية: ${V(p.nat)} — رقم قومي/جواز سفر: ${V(p.id)}`,false]];
     const l2=[[`المقيم في: ${V(p.addr)}`+(has(p.phone)?` — تليفون: ${p.phone}`:'')+`  (${role})`,false]];
-    return [{k:'p',runs:l1},{k:'p',runs:l2}];
+    const e1=[[`${ordEn||''}: Mr./Mrs. `,false],[VE(p.nameEn),true],[` — Nationality: ${VE(p.natEn)} — National ID / Passport No.: ${V(p.id)}`,false]];
+    const e2=[[`Residing at: ${VE(p.addrEn)}`+(has(p.phone)?` — Tel.: ${p.phone}`:'')+`  (${roleEn||''})`,false]];
+    return [{k:'p',runs:l1,en:e1},{k:'p',runs:l2,en:e2}];
   }
   function unitDesc(d){
     const head=[]; if(has(d.uNo)) head.push(`الوحدة رقم (${tx(d.uNo)})`); if(has(d.uFloor)) head.push(`بالدور (${tx(d.uFloor)})`);
@@ -1654,85 +1680,170 @@ const Sale=(function(){
     return parts.join('، ');
   }
 
+  /* ---------- English helpers ---------- */
+  const COMP_EN={'فيليدج':'Village (Palm Hills)','ميفيدا':'Mivida','بورتو':'Porto'};
+  const isAr=v=>/[؀-ۿ]/.test(String(v||''));
+  const latinOr=(en,ar)=> has(en)? tx(en) : (has(ar)&&!isAr(ar)? tx(ar) : '');
+  function VE(v){ return has(v)? String(v).trim() : DOTS; }
+  function amountEn(n){
+    if(n===null||n===undefined) return `EGP ${DOTS} (Only ${DOTS} Egyptian Pounds)`;
+    return `EGP ${fmtNum(n)} (Only ${toWordsEn(n)} Egyptian Pounds)`;
+  }
+  function plural(n,w){ return `${n} ${w}${(+n===1)?'':'s'}`; }
+  function unitDescEn(d){
+    const head=[]; if(has(d.uNo)) head.push(`Unit No. (${tx(d.uNo)})`);
+    const fl=latinOr(d.uFloorEn,d.uFloor); if(fl) head.push(`on the (${fl}) floor`); else if(has(d.uFloor)) head.push(`on the (${DOTS}) floor`);
+    const comp=[];
+    if(has(d.uRooms)) comp.push(plural(tx(d.uRooms),'bedroom'));
+    if(has(d.uBaths)) comp.push(plural(tx(d.uBaths),'bathroom'));
+    if(has(d.uKit))   comp.push(plural(tx(d.uKit),'kitchen'));
+    if(has(d.uHall))  comp.push(plural(tx(d.uHall),'living room'));
+    const cEn = has(d.compoundEn)? tx(d.compoundEn) : (COMP_EN[d.compound] || latinOr('',d.compound) || (has(d.compound)?DOTS:''));
+    const locEn = has(d.uLocEn)? tx(d.uLocEn) : (has(d.uLoc)&&!isAr(d.uLoc)? tx(d.uLoc) : '');
+    const place=[cEn?`${cEn} Compound`:'', locEn].filter(Boolean).join(' — ');
+    let s = head.length? head.join(' ') : 'the residential unit';
+    if(comp.length) s+=`, consisting of ${comp.length>1? comp.slice(0,-1).join(', ')+' and '+comp[comp.length-1] : comp[0]}`;
+    if(has(d.uArea)) s+=`, with an approximate area of (${tx(d.uArea)}) square meters`;
+    if(place) s+=`, located in ${place}`;
+    if(d.uShare) s+=', including the undivided share in the land on which the building stands and in the common areas, in proportion to the unit';
+    return s;
+  }
+
+  /* each block carries Arabic (runs/text) and English (en/enRuns) */
   function buildContract(d){
     const t=d.type, T=TYPES[t], m=money(d), B=[];
-    const P=(text)=>B.push({k:'p',runs:[[text,false]]});
-    const H=(text)=>B.push({k:'h',text});
+    B.bi = d.lang==='bi';
+    const P=(ar,en)=>B.push({k:'p',runs:[[ar,false]],en:[[en||'',false]]});
+    const H=(ar,en)=>B.push({k:'h',text:ar,en:en||''});
     const hasDep = m.dep!==null && m.dep>0;
     const ord=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر'];
-    let ci=0; const clause=(name)=>H(`البند ${ord[ci++]}`+(name?` — ${name}`:''));
+    const ordEn=['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen'];
+    let ci=0; const clause=(name,nameEn)=>{ H(`البند ${ord[ci]}`+(name?` — ${name}`:''), `Clause ${ordEn[ci]}`+(nameEn?` — ${nameEn}`:'')); ci++; };
+    const EN_TITLE={waad:'Promise to Sell Agreement',ibtidai:'Preliminary Sale Contract of a Residential Unit',nihai:'Final Sale Contract of a Residential Unit'};
+    const wdEn = has(d.date)? (WD_EN[weekdayOf(d.date)]||'') : DOTS;
+    const dl = V(d.deadline), dlEn = has(d.deadlineEn)? tx(d.deadlineEn) : (has(d.deadline)&&!isAr(d.deadline)? tx(d.deadline) : DOTS);
+    const court = V(d.court), courtEn = VE(d.courtEn);
 
-    B.push({k:'title',text:T.title});
-    P(`إنه في يوم ${has(d.date)?weekdayOf(d.date):DOTS} الموافق ${fmtDate(d.date)}م، حُرِّر هذا ${t==='waad'?'الوعد بالبيع':'العقد'} بين كل من:`);
-    B.push(...partyRuns('أولًا',{name:d.sName,nat:d.sNat,id:d.sId,addr:d.sAddr,phone:d.sPhone}, t==='waad'?'طرف أول — بائع وواعد بالبيع':'طرف أول — بائع'));
-    B.push(...partyRuns('ثانيًا',{name:d.bName,nat:d.bNat,id:d.bId,addr:d.bAddr,phone:d.bPhone}, t==='waad'?'طرف ثانٍ — مشترٍ وموعود له بالبيع':'طرف ثانٍ — مشترٍ'));
+    B.push({k:'title',text:T.title,en:EN_TITLE[t]});
+    P(`إنه في يوم ${has(d.date)?weekdayOf(d.date):DOTS} الموافق ${fmtDate(d.date)}م، حُرِّر هذا ${t==='waad'?'الوعد بالبيع':'العقد'} بين كل من:`,
+      `On ${wdEn}, ${fmtDate(d.date)}, this ${t==='waad'?'Promise to Sell Agreement':'contract'} was made between:`);
+    B.push(...partyRuns('أولًا',{name:d.sName,nat:d.sNat,id:d.sId,addr:d.sAddr,phone:d.sPhone,nameEn:d.sNameEn,natEn:d.sNatEn,addrEn:d.sAddrEn},
+      t==='waad'?'طرف أول — بائع وواعد بالبيع':'طرف أول — بائع', 'First', t==='waad'?'First Party — Seller and Promisor':'First Party — Seller'));
+    B.push(...partyRuns('ثانيًا',{name:d.bName,nat:d.bNat,id:d.bId,addr:d.bAddr,phone:d.bPhone,nameEn:d.bNameEn,natEn:d.bNatEn,addrEn:d.bAddrEn},
+      t==='waad'?'طرف ثانٍ — مشترٍ وموعود له بالبيع':'طرف ثانٍ — مشترٍ', 'Second', t==='waad'?'Second Party — Buyer and Promisee':'Second Party — Buyer'));
 
     if(t==='waad'){
-      P('أقرّ الطرفان بأهليتهما الكاملة للتعاقد والتصرّف وبخلوّهما من كل مانع قانوني، واتفقا على ما يلي:');
-      H('تمهيد');
-      P('يمتلك الطرف الأول (البائع) الوحدة الموصوفة بالبند الثاني ملكية تامة هادئة لا ينازعه فيها منازع، ورغبةً منه في بيعها للطرف الثاني الذي رغب في شرائها، وبعد أن عاين الطرف الثاني الوحدة المعاينة التامة النافية للجهالة، تطابقت إرادتهما وتلاقى الإيجاب بالقبول على إبرام هذا الوعد بالبيع تمهيدًا لتحرير عقد البيع، وفقًا للبنود الآتية.');
-      clause(); P('يُعدّ التمهيد السابق جزءًا لا يتجزأ من هذا العقد ومكمّلًا ومتمّمًا لأحكامه.');
-      clause('الوحدة محل الوعد'); P(`وعد الطرف الأول ببيع الوحدة الآتي بيانها: ${unitDesc(d)}.`);
-      clause('الثمن وطريقة السداد');
-      P(`تمّ هذا الوعد نظير ثمن إجمالي متفق عليه قدره ${amount(m.price)}، يُسدَّد على النحو الآتي:`);
+      P('أقرّ الطرفان بأهليتهما الكاملة للتعاقد والتصرّف وبخلوّهما من كل مانع قانوني، واتفقا على ما يلي:',
+        'Both parties acknowledge their full legal capacity to contract and dispose, and that no legal impediment exists, and have agreed as follows:');
+      H('تمهيد','Preamble');
+      P('يمتلك الطرف الأول (البائع) الوحدة الموصوفة بالبند الثاني ملكية تامة هادئة لا ينازعه فيها منازع، ورغبةً منه في بيعها للطرف الثاني الذي رغب في شرائها، وبعد أن عاين الطرف الثاني الوحدة المعاينة التامة النافية للجهالة، تطابقت إرادتهما وتلاقى الإيجاب بالقبول على إبرام هذا الوعد بالبيع تمهيدًا لتحرير عقد البيع، وفقًا للبنود الآتية.',
+        'The First Party (Seller) fully and peacefully owns the unit described in Clause Two, free of any dispute. Wishing to sell it to the Second Party, who wishes to buy it, and after the Second Party has inspected the unit in a manner negating any ignorance, both parties have agreed to enter into this Promise to Sell in preparation for the sale contract, according to the following clauses.');
+      clause(); P('يُعدّ التمهيد السابق جزءًا لا يتجزأ من هذا العقد ومكمّلًا ومتمّمًا لأحكامه.','The above preamble forms an integral part of this agreement and complements its provisions.');
+      clause('الوحدة محل الوعد','The Unit'); P(`وعد الطرف الأول ببيع الوحدة الآتي بيانها: ${unitDesc(d)}.`, `The First Party promises to sell the following unit: ${unitDescEn(d)}.`);
+      clause('الثمن وطريقة السداد','Price and Payment');
+      P(`تمّ هذا الوعد نظير ثمن إجمالي متفق عليه قدره ${amount(m.price)}، يُسدَّد على النحو الآتي:`,
+        `This promise is made for a total agreed price of ${amountEn(m.price)}, payable as follows:`);
       if(hasDep){
-        P(`دفع الطرف الثاني للطرف الأول عربونًا قدره ${amount(m.dep)} بتاريخه، ويُعدّ هذا المبلغ جزءًا من الثمن ودليلًا على جدية التعاقد لا عدولًا عنه، ويُعدّ توقيع الطرف الأول على هذا العقد إقرارًا منه باستلامه.`);
-        P(`والباقي قدره ${amount(m.rem)} يلتزم الطرف الثاني بسداده في موعد أقصاه ${V(d.deadline)} عند تحرير عقد البيع.`);
+        P(`دفع الطرف الثاني للطرف الأول عربونًا قدره ${amount(m.dep)} بتاريخه، ويُعدّ هذا المبلغ جزءًا من الثمن ودليلًا على جدية التعاقد لا عدولًا عنه، ويُعدّ توقيع الطرف الأول على هذا العقد إقرارًا منه باستلامه.`,
+          `The Second Party has paid the First Party a deposit of ${amountEn(m.dep)} on the date hereof. This amount forms part of the price and evidences the seriousness of the transaction, not a right to withdraw; the First Party's signature on this agreement constitutes acknowledgment of its receipt.`);
+        P(`والباقي قدره ${amount(m.rem)} يلتزم الطرف الثاني بسداده في موعد أقصاه ${dl} عند تحرير عقد البيع.`,
+          `The balance of ${amountEn(m.rem)} shall be paid by the Second Party no later than ${dlEn} upon signing the sale contract.`);
       } else {
-        P(`يلتزم الطرف الثاني بسداد كامل الثمن المذكور في موعد أقصاه ${V(d.deadline)} عند تحرير عقد البيع.`);
+        P(`يلتزم الطرف الثاني بسداد كامل الثمن المذكور في موعد أقصاه ${dl} عند تحرير عقد البيع.`,
+          `The Second Party shall pay the full price no later than ${dlEn} upon signing the sale contract.`);
       }
-      clause('الالتزام بإتمام البيع'); P('يلتزم الطرفان بالحضور لتحرير عقد البيع وتوقيعه في الموعد المحدد بالبند الثالث فور سداد كامل الثمن، ولا يجوز لأيٍّ منهما العدول عن هذا الوعد.');
-      clause('الشرط الجزائي');
-      P(`إذا أخلّ أحد الطرفين بالتزامه بإتمام البيع في الموعد المحدد، التزم الطرف المُخلّ بأداء شرط جزائي للطرف الآخر قدره ${amount(m.pen)} كتعويض اتفاقي:`);
+      clause('الالتزام بإتمام البيع','Completion of Sale'); P('يلتزم الطرفان بالحضور لتحرير عقد البيع وتوقيعه في الموعد المحدد بالبند الثالث فور سداد كامل الثمن، ولا يجوز لأيٍّ منهما العدول عن هذا الوعد.',
+        'Both parties undertake to attend and sign the sale contract on the date set in Clause Three upon full payment of the price, and neither party may withdraw from this promise.');
+      clause('الشرط الجزائي','Penalty');
+      P(`إذا أخلّ أحد الطرفين بالتزامه بإتمام البيع في الموعد المحدد، التزم الطرف المُخلّ بأداء شرط جزائي للطرف الآخر قدره ${amount(m.pen)} كتعويض اتفاقي:`,
+        `If either party fails to complete the sale on the set date, the defaulting party shall pay the other party a penalty of ${amountEn(m.pen)} as agreed compensation:`);
       if(hasDep){
-        P('فإن كان المُخلّ هو المشتري خُصم الشرط الجزائي مما دُفع وسقط حقه في العربون، وإن كان المُخلّ هو البائع التزم بردّ العربون كاملًا مضافًا إليه الشرط الجزائي.');
+        P('فإن كان المُخلّ هو المشتري خُصم الشرط الجزائي مما دُفع وسقط حقه في العربون، وإن كان المُخلّ هو البائع التزم بردّ العربون كاملًا مضافًا إليه الشرط الجزائي.',
+          'If the Buyer defaults, the penalty shall be deducted from the amount paid and the Buyer forfeits the deposit; if the Seller defaults, the Seller shall refund the deposit in full plus the penalty.');
       }
-      P('وذلك كله دون حاجة إلى إنذار أو تنبيه أو حكم قضائي، وقد قبل الطرفان ذلك صراحةً.');
-      clause('المعاينة'); P('يقرّ الطرف الثاني (المشتري) بأنه عاين الوحدة المعاينة التامة النافية للجهالة شرعًا وقانونًا، وقبِل شراءها بحالتها الراهنة.');
-      clause('إقرارات البائع'); P('يقرّ الطرف الأول (البائع) بأن الوحدة خالية من كل المنقولات والأشخاص، وأنه لم يسبق له التصرّف فيها بأي وجه من وجوه التصرّف بيعًا أو رهنًا أو هبةً أو توكيلًا أو غيره، وأنها خالية من المنازعات والحقوق العينية والحجوزات، وإن ظهر خلاف ذلك مستقبلًا فلا يُحتجّ به في مواجهة الطرف الثاني ويتحمّل الطرف الأول وحده تبعته.');
-      clause('المحل المختار والإخطارات'); P('اتخذ كل طرف من عنوانه المبيّن بصدر هذا العقد محلًّا مختارًا له تُوجَّه إليه كافة المكاتبات والإخطارات والأوراق القضائية، ما لم يخطر الطرف الآخر كتابةً بتغييره.');
-      clause('الاختصاص'); P(`تختص محاكم ${V(d.court)} بنظر أي نزاع ينشأ عن هذا العقد أو عن تفسير أيٍّ من بنوده.`);
-      clause('النسخ'); P('حُرِّر هذا العقد من نسختين بيد كل طرف نسخة للعمل بموجبها عند اللزوم.');
+      P('وذلك كله دون حاجة إلى إنذار أو تنبيه أو حكم قضائي، وقد قبل الطرفان ذلك صراحةً.','All of the above applies without the need for any notice, warning or court judgment, which both parties expressly accept.');
+      clause('المعاينة','Inspection'); P('يقرّ الطرف الثاني (المشتري) بأنه عاين الوحدة المعاينة التامة النافية للجهالة شرعًا وقانونًا، وقبِل شراءها بحالتها الراهنة.',
+        'The Second Party (Buyer) acknowledges having inspected the unit fully and legally, negating any ignorance, and accepts purchasing it in its current condition.');
+      clause('إقرارات البائع',"Seller's Representations"); P('يقرّ الطرف الأول (البائع) بأن الوحدة خالية من كل المنقولات والأشخاص، وأنه لم يسبق له التصرّف فيها بأي وجه من وجوه التصرّف بيعًا أو رهنًا أو هبةً أو توكيلًا أو غيره، وأنها خالية من المنازعات والحقوق العينية والحجوزات، وإن ظهر خلاف ذلك مستقبلًا فلا يُحتجّ به في مواجهة الطرف الثاني ويتحمّل الطرف الأول وحده تبعته.',
+        'The First Party (Seller) represents that the unit is free of all movables and occupants, that he has not previously disposed of it in any way by sale, mortgage, gift, power of attorney or otherwise, and that it is free of disputes, real rights and attachments. Should the contrary appear in the future, it shall not be enforceable against the Second Party and the First Party alone shall bear its consequences.');
+      clause('المحل المختار والإخطارات','Chosen Domicile and Notices'); P('اتخذ كل طرف من عنوانه المبيّن بصدر هذا العقد محلًّا مختارًا له تُوجَّه إليه كافة المكاتبات والإخطارات والأوراق القضائية، ما لم يخطر الطرف الآخر كتابةً بتغييره.',
+        'Each party takes its address stated at the beginning of this agreement as its chosen domicile for all correspondence, notices and judicial papers, unless it notifies the other party in writing of a change.');
+      clause('الاختصاص','Jurisdiction'); P(`تختص محاكم ${court} بنظر أي نزاع ينشأ عن هذا العقد أو عن تفسير أيٍّ من بنوده.`, `The courts of ${courtEn} shall have jurisdiction over any dispute arising from this agreement or the interpretation of any of its clauses.`);
+      clause('النسخ','Copies'); P('حُرِّر هذا العقد من نسختين بيد كل طرف نسخة للعمل بموجبها عند اللزوم.','This agreement is made in two copies, one for each party to act upon when necessary.');
     } else {
       const fin = t==='nihai';
-      P('وبعد أن أقرّ الطرفان بأهليتهما القانونية الكاملة للتعاقد والتصرّف، اتفقا على ما يلي:');
-      H('تمهيد');
-      P(`يمتلك الطرف الأول الوحدة السكنية الموصوفة بالبند الثاني ملكية تامة، ورغبةً منه في بيعها، وحيث لاقى إيجابه قبولًا لدى الطرف الثاني، فقد اتفقا على إبرام هذا العقد${fin?' البيعي النهائي':''} وفقًا للبنود الآتية.`);
-      clause(); P('يُعدّ التمهيد السابق جزءًا لا يتجزأ من هذا العقد ومكمّلًا ومتمّمًا لأحكامه.');
-      clause('المبيع'); P(`باع وأسقط وتنازل الطرف الأول، بكافة الضمانات القانونية والفعلية، إلى الطرف الثاني القابل لذلك، ${unitDesc(d)}.`);
-      clause(fin?'الثمن وسداده':'الثمن');
+      P('وبعد أن أقرّ الطرفان بأهليتهما القانونية الكاملة للتعاقد والتصرّف، اتفقا على ما يلي:','Both parties, having acknowledged their full legal capacity to contract and dispose, have agreed as follows:');
+      H('تمهيد','Preamble');
+      P(`يمتلك الطرف الأول الوحدة السكنية الموصوفة بالبند الثاني ملكية تامة، ورغبةً منه في بيعها، وحيث لاقى إيجابه قبولًا لدى الطرف الثاني، فقد اتفقا على إبرام هذا العقد${fin?' البيعي النهائي':''} وفقًا للبنود الآتية.`,
+        `The First Party fully owns the residential unit described in Clause Two and wishes to sell it; the Second Party having accepted, both parties have agreed to enter into this ${fin?'final sale ':''}contract according to the following clauses.`);
+      clause(); P('يُعدّ التمهيد السابق جزءًا لا يتجزأ من هذا العقد ومكمّلًا ومتمّمًا لأحكامه.','The above preamble forms an integral part of this contract and complements its provisions.');
+      clause('المبيع','The Sold Property'); P(`باع وأسقط وتنازل الطرف الأول، بكافة الضمانات القانونية والفعلية، إلى الطرف الثاني القابل لذلك، ${unitDesc(d)}.`,
+        `The First Party has sold, conveyed and assigned, with all legal and actual guarantees, to the Second Party who accepts: ${unitDescEn(d)}.`);
+      clause(fin?'الثمن وسداده':'الثمن', fin?'Price and Payment':'Price');
       if(fin && d.fullPaid){
-        P(`تمّ هذا البيع لقاء ثمن إجمالي قدره ${amount(m.price)}، أقرّ الطرف الأول باستلامه كاملًا من الطرف الثاني، وبراءة ذمة الطرف الثاني منه براءةً تامة، ويُعدّ توقيعه على هذا العقد مخالصة نهائية بالثمن.`);
+        P(`تمّ هذا البيع لقاء ثمن إجمالي قدره ${amount(m.price)}، أقرّ الطرف الأول باستلامه كاملًا من الطرف الثاني، وبراءة ذمة الطرف الثاني منه براءةً تامة، ويُعدّ توقيعه على هذا العقد مخالصة نهائية بالثمن.`,
+          `This sale is made for a total price of ${amountEn(m.price)}, which the First Party acknowledges having received in full from the Second Party, fully discharging the Second Party; the First Party's signature on this contract constitutes a final release of the price.`);
       } else {
-        const tail = fin ? '' : ' مع توقيع العقد النهائي';
+        const tail = fin ? '' : ' مع توقيع العقد النهائي', tailEn = fin ? '' : ' upon signing the final contract';
         if(hasDep){
-          P(`تمّ هذا البيع لقاء ثمن إجمالي قدره ${amount(m.price)}، سدّد منه الطرف الثاني مبلغًا قدره ${amount(m.dep)} بمجلس هذا العقد، ويُعدّ توقيع الطرف الأول على هذا العقد إقرارًا منه باستلامه.`);
-          P(`والباقي قدره ${amount(m.rem)} يلتزم الطرف الثاني بسداده في موعد أقصاه ${V(d.deadline)}${tail}.`);
+          P(`تمّ هذا البيع لقاء ثمن إجمالي قدره ${amount(m.price)}، سدّد منه الطرف الثاني مبلغًا قدره ${amount(m.dep)} بمجلس هذا العقد، ويُعدّ توقيع الطرف الأول على هذا العقد إقرارًا منه باستلامه.`,
+            `This sale is made for a total price of ${amountEn(m.price)}, of which the Second Party has paid ${amountEn(m.dep)} at the signing of this contract; the First Party's signature hereon constitutes acknowledgment of its receipt.`);
+          P(`والباقي قدره ${amount(m.rem)} يلتزم الطرف الثاني بسداده في موعد أقصاه ${dl}${tail}.`,
+            `The balance of ${amountEn(m.rem)} shall be paid by the Second Party no later than ${dlEn}${tailEn}.`);
         } else {
-          P(`تمّ هذا البيع لقاء ثمن إجمالي قدره ${amount(m.price)}، يلتزم الطرف الثاني بسداده كاملًا في موعد أقصاه ${V(d.deadline)}${tail}.`);
+          P(`تمّ هذا البيع لقاء ثمن إجمالي قدره ${amount(m.price)}، يلتزم الطرف الثاني بسداده كاملًا في موعد أقصاه ${dl}${tail}.`,
+            `This sale is made for a total price of ${amountEn(m.price)}, to be paid in full by the Second Party no later than ${dlEn}${tailEn}.`);
         }
       }
-      clause('أصل الملكية'); P(`آلت ملكية الطرف الأول للمبيع بطريق الشراء بموجب العقد المؤرخ ${fmtDate(d.ownerDocDate)}، ويلتزم بتقديم سند ملكيته متى طُلب منه.`);
-      clause('المعاينة'); P('يقرّ الطرف الثاني بأنه عاين المبيع المعاينة التامة النافية للجهالة شرعًا وقانونًا، وقبِل شراءه بحالته الراهنة.');
-      clause('خلوّ المبيع من المستحقات'); P('يقرّ الطرف الأول بعدم وجود أي مستحقات أو أقساط متأخرة على المبيع، وأنه خالص الثمن، وخالص فواتير استهلاك الكهرباء والمياه والغاز حتى تاريخه، ويلتزم الطرف الثاني بسداد الالتزامات اللاحقة على تاريخ تحرير هذا العقد.');
-      clause('ضمان الخلوّ من الحقوق والمنازعات'); P('يقرّ الطرف الأول ويضمن خلوّ المبيع من أي التزامات أو حقوق عينية أو شخصية، أصلية كانت أم تبعية، ومن الرهون والحجوزات والمنازعات، وأنه لم يسبق له التصرّف فيه بأي تصرّف ناقل أو مقيِّد للملكية.');
-      clause('ضمان التعرّض والاستحقاق'); P('يضمن الطرف الأول للطرف الثاني عدم التعرّض له في الانتفاع بالمبيع، ويلتزم بضمان الاستحقاق ضمانًا قانونيًا، فإن استُحقّ المبيع كله أو بعضه للغير رجع الطرف الثاني عليه بالثمن وبكل ما لحقه من ضرر.');
-      if(fin){ clause('تسليم المبيع والمستندات'); P('يلتزم الطرف الأول بتسليم المبيع للطرف الثاني خاليًا من الشواغل، وتسليمه كافة مستندات الملكية بمجلس هذا العقد.'); }
-      else   { clause('تسليم المستندات'); P('يلتزم الطرف الأول بتسليم الطرف الثاني كافة مستندات ملكية المبيع بمجلس هذا العقد.'); }
-      clause('التوكيل'); P('يلتزم الطرف الأول باستصدار توكيل رسمي خاص من مكتب التوثيق المختص يبيح للطرف الثاني البيع للنفس أو للغير والتنازل عن المبيع لدى الجهات المعنية، واتخاذ إجراءات شهر وتسجيل هذا العقد بالشهر العقاري المختص، والتعامل مع مرافق الكهرباء والمياه والغاز والاتصالات تعاقدًا وتركيبًا ونقلًا للعدادات. ولمّا كان هذا التوكيل خاصًّا بصالح الوكيل (الطرف الثاني)، فلا يجوز للطرف الأول الرجوع فيه أو إلغاؤه بإرادته المنفردة، ويظل ساريًا نافذًا ولو بوفاة الموكِّل.');
-      clause('نهائية العقد والشرط الجزائي'); P(`هذا العقد نهائي لا رجعة فيه حالًا أو مستقبلًا، ويُحتجّ به في مواجهة الخلف العام والخاص. وفي حالة إخلال أيٍّ من الطرفين بأي بند من بنوده، التزم الطرف المُخلّ بأن يؤدي للطرف الآخر شرطًا جزائيًا قدره ${amount(m.pen)} جزاءً للإخلال، دون إخلال بحق الطرف المتضرّر في طلب التنفيذ العيني.`);
-      clause('المحل المختار'); P('اتخذ كل طرف من عنوانه المبيّن بصدر هذا العقد محلًّا مختارًا له، تُعدّ كافة المكاتبات والأوراق القضائية الموجّهة إليه عليه صحيحة ونافذة ومنتجة لكافة آثارها القانونية.');
-      clause('الاختصاص'); P(`تختص محاكم ${V(d.court)} على اختلاف درجاتها بنظر أي نزاع ينشأ عن تنفيذ هذا العقد أو تفسيره.`);
-      clause('النسخ'); P('حُرِّر هذا العقد من نسختين بيد كل طرف نسخة للعمل بموجبها عند الاقتضاء.');
+      clause('أصل الملكية','Origin of Title'); P(`آلت ملكية الطرف الأول للمبيع بطريق الشراء بموجب العقد المؤرخ ${fmtDate(d.ownerDocDate)}، ويلتزم بتقديم سند ملكيته متى طُلب منه.`,
+        `The First Party acquired title to the property by purchase under the contract dated ${fmtDate(d.ownerDocDate)}, and undertakes to present the title deed whenever requested.`);
+      clause('المعاينة','Inspection'); P('يقرّ الطرف الثاني بأنه عاين المبيع المعاينة التامة النافية للجهالة شرعًا وقانونًا، وقبِل شراءه بحالته الراهنة.',
+        'The Second Party acknowledges having inspected the property fully and legally, negating any ignorance, and accepts purchasing it in its current condition.');
+      clause('خلوّ المبيع من المستحقات','No Outstanding Dues'); P('يقرّ الطرف الأول بعدم وجود أي مستحقات أو أقساط متأخرة على المبيع، وأنه خالص الثمن، وخالص فواتير استهلاك الكهرباء والمياه والغاز حتى تاريخه، ويلتزم الطرف الثاني بسداد الالتزامات اللاحقة على تاريخ تحرير هذا العقد.',
+        'The First Party represents that there are no outstanding dues or overdue installments on the property, that it is fully paid, and that electricity, water and gas bills are settled to date; the Second Party shall pay obligations arising after the date of this contract.');
+      clause('ضمان الخلوّ من الحقوق والمنازعات','Freedom from Rights and Disputes'); P('يقرّ الطرف الأول ويضمن خلوّ المبيع من أي التزامات أو حقوق عينية أو شخصية، أصلية كانت أم تبعية، ومن الرهون والحجوزات والمنازعات، وأنه لم يسبق له التصرّف فيه بأي تصرّف ناقل أو مقيِّد للملكية.',
+        'The First Party represents and guarantees that the property is free of any obligations or real or personal rights, principal or accessory, and of mortgages, attachments and disputes, and that he has not previously made any disposition transferring or restricting its ownership.');
+      clause('ضمان التعرّض والاستحقاق','Warranty against Disturbance and Eviction'); P('يضمن الطرف الأول للطرف الثاني عدم التعرّض له في الانتفاع بالمبيع، ويلتزم بضمان الاستحقاق ضمانًا قانونيًا، فإن استُحقّ المبيع كله أو بعضه للغير رجع الطرف الثاني عليه بالثمن وبكل ما لحقه من ضرر.',
+        'The First Party guarantees the Second Party against any disturbance in the use of the property and provides the legal warranty against eviction; should all or part of the property be adjudged to a third party, the Second Party may recover the price and all damages from the First Party.');
+      if(fin){ clause('تسليم المبيع والمستندات','Delivery of Property and Documents'); P('يلتزم الطرف الأول بتسليم المبيع للطرف الثاني خاليًا من الشواغل، وتسليمه كافة مستندات الملكية بمجلس هذا العقد.','The First Party shall deliver the property to the Second Party vacant, together with all title documents, at the signing of this contract.'); }
+      else   { clause('تسليم المستندات','Delivery of Documents'); P('يلتزم الطرف الأول بتسليم الطرف الثاني كافة مستندات ملكية المبيع بمجلس هذا العقد.','The First Party shall deliver to the Second Party all title documents of the property at the signing of this contract.'); }
+      clause('التوكيل','Power of Attorney'); P('يلتزم الطرف الأول باستصدار توكيل رسمي خاص من مكتب التوثيق المختص يبيح للطرف الثاني البيع للنفس أو للغير والتنازل عن المبيع لدى الجهات المعنية، واتخاذ إجراءات شهر وتسجيل هذا العقد بالشهر العقاري المختص، والتعامل مع مرافق الكهرباء والمياه والغاز والاتصالات تعاقدًا وتركيبًا ونقلًا للعدادات. ولمّا كان هذا التوكيل خاصًّا بصالح الوكيل (الطرف الثاني)، فلا يجوز للطرف الأول الرجوع فيه أو إلغاؤه بإرادته المنفردة، ويظل ساريًا نافذًا ولو بوفاة الموكِّل.',
+        "The First Party shall issue a special official power of attorney from the competent notary office authorizing the Second Party to sell to himself or to others, assign the property before the relevant authorities, register this contract at the competent Real Estate Registry, and deal with electricity, water, gas and telecom utilities including contracts, installation and meter transfer. As this power of attorney is in the agent's (Second Party's) own interest, the First Party may not revoke or cancel it unilaterally, and it shall remain valid even upon the principal's death.");
+      clause('نهائية العقد والشرط الجزائي','Finality and Penalty'); P(`هذا العقد نهائي لا رجعة فيه حالًا أو مستقبلًا، ويُحتجّ به في مواجهة الخلف العام والخاص. وفي حالة إخلال أيٍّ من الطرفين بأي بند من بنوده، التزم الطرف المُخلّ بأن يؤدي للطرف الآخر شرطًا جزائيًا قدره ${amount(m.pen)} جزاءً للإخلال، دون إخلال بحق الطرف المتضرّر في طلب التنفيذ العيني.`,
+        `This contract is final and irrevocable now or in the future and is enforceable against universal and particular successors. Should either party breach any of its clauses, the defaulting party shall pay the other party a penalty of ${amountEn(m.pen)}, without prejudice to the injured party's right to demand specific performance.`);
+      clause('المحل المختار','Chosen Domicile'); P('اتخذ كل طرف من عنوانه المبيّن بصدر هذا العقد محلًّا مختارًا له، تُعدّ كافة المكاتبات والأوراق القضائية الموجّهة إليه عليه صحيحة ونافذة ومنتجة لكافة آثارها القانونية.',
+        'Each party takes its address stated at the beginning of this contract as its chosen domicile; all correspondence and judicial papers sent to it there shall be valid and effective.');
+      clause('الاختصاص','Jurisdiction'); P(`تختص محاكم ${court} على اختلاف درجاتها بنظر أي نزاع ينشأ عن تنفيذ هذا العقد أو تفسيره.`, `The courts of ${courtEn}, at all levels, shall have jurisdiction over any dispute arising from the performance or interpretation of this contract.`);
+      clause('النسخ','Copies'); P('حُرِّر هذا العقد من نسختين بيد كل طرف نسخة للعمل بموجبها عند الاقتضاء.','This contract is made in two copies, one for each party to act upon when needed.');
     }
     B.push({k:'sig',cols:[
-      {head:'الطرف الأول (البائع)',name:d.sName},
-      {head:'الطرف الثاني (المشتري)',name:d.bName}], witnesses: !!d.witnesses});
+      {head:'الطرف الأول (البائع)',headEn:'First Party (Seller)',name:d.sName,nameEn:d.sNameEn},
+      {head:'الطرف الثاني (المشتري)',headEn:'Second Party (Buyer)',name:d.bName,nameEn:d.bNameEn}], witnesses: !!d.witnesses});
     return B;
   }
 
   /* ---------- HTML renderer (preview + print) ---------- */
+  function runsHTML(runs){ return (runs||[]).map(([s,bd])=>bd?`<b>${esc(s)}</b>`:esc(s)).join(''); }
+  function renderBiHTML(blocks){
+    const out=[], rows=[]; let cur=null;
+    const newRow=()=>{ cur={ar:[],en:[]}; rows.push(cur); };
+    let sig=null;
+    for(const b of blocks){
+      if(b.k==='title') out.push(`<div class="d-title">${esc(b.text)}<span class="en" dir="ltr">${esc(b.en)}</span></div>`);
+      else if(b.k==='h'){ newRow(); cur.ar.push(`<div class="bh">${esc(b.text)}</div>`); cur.en.push(`<div class="bh">${esc(b.en)}</div>`); }
+      else if(b.k==='p'){ if(!cur) newRow(); cur.ar.push(`<p>${runsHTML(b.runs)}</p>`); cur.en.push(`<p>${runsHTML(b.en)}</p>`); }
+      else if(b.k==='sig') sig=b;
+    }
+    out.push(`<table class="bil sbil">${rows.map(r=>`<tr><td class="ar">${r.ar.join('')}</td><td class="en" dir="ltr">${r.en.join('')}</td></tr>`).join('')}</table>`);
+    if(sig){
+      const cell=(c)=>`<td><p><b>${esc(c.head)}</b><br><b class="en" dir="ltr">${esc(c.headEn)}</b></p><p>الاسم / Name: ${has(c.name)?`<b>${esc(c.name)}</b>`:DOTS}</p>${has(c.nameEn)?`<p dir="ltr"><b>${esc(c.nameEn)}</b></p>`:''}<p>التوقيع / Signature: ${DOTS}</p></td>`;
+      out.push(`<table class="d-sig"><tr>${sig.cols.map(cell).join('')}</tr></table>`);
+      if(sig.witnesses) out.push(`<table class="d-sig"><tr>${[['الشاهد الأول','First Witness'],['الشاهد الثاني','Second Witness']].map(([h,he])=>`<td><p><b>${h}</b><br><b dir="ltr">${he}</b></p><p>الاسم / Name: ${DOTS}</p><p>التوقيع / Signature: ${DOTS}</p></td>`).join('')}</tr></table>`);
+    }
+    return out.join('');
+  }
   function renderHTML(blocks){
+    if(blocks.bi) return renderBiHTML(blocks);
     const out=[];
     for(const b of blocks){
       if(b.k==='title') out.push(`<div class="d-title">${esc(b.text)}</div>`);
@@ -1759,7 +1870,7 @@ const Sale=(function(){
   /* ---------- file name ---------- */
   function shortName(n){ return tx(n).split(/\s+/).slice(0,2).join(' '); }
   function fileBase(d){
-    const parts=[TYPES[d.type].label];
+    const parts=[TYPES[d.type].label+(d.lang==='bi'?' عربي-إنجليزي':'')];
     const s=shortName(d.sName), b=shortName(d.bName);
     if(s||b) parts.push([s||'بائع', b||'مشترٍ'].join(' إلى '));
     const unit=[tx(d.compound),tx(d.uNo)].filter(Boolean).join(' ');
@@ -1773,9 +1884,10 @@ const Sale=(function(){
   function syncUI(){
     const t=stype;
     E('ownerDocWrap').classList.toggle('hide',t==='waad');
+    $('saleForm').classList.toggle('bi',E('lang').value==='bi');
     E('paidWrap').classList.toggle('hide',t!=='nihai');
     const paidFull = t==='nihai' && E('fullPaid').checked;
-    ['depWrap','remWrap','deadWrap'].forEach(id=>E(id).classList.toggle('hide',paidFull));
+    ['depWrap','remWrap','deadWrap','deadEnWrap'].forEach(id=>E(id).classList.toggle('hide',paidFull));
     E('depLbl').innerHTML = t==='waad' ? 'العربون <i>(اختياري)</i>' : 'المقدّم المدفوع بالمجلس <i>(اختياري)</i>';
     E('weekday').value=weekdayOf(E('date').value);
     E('compOtherWrap').classList.toggle('hide',E('compoundSel').value!=='__o');
@@ -1818,7 +1930,46 @@ const Sale=(function(){
         ]}))})]
     });
     const kids=[];
-    for(const b of buildContract(d)){
+    const BL=buildContract(d);
+    if(BL.bi){
+      const RE=(text,o={})=>new TextRun(Object.assign({text,font:FONT,size:o.size||20,sizeComplexScript:o.size||20,bold:!!o.bold,boldComplexScript:!!o.bold,rightToLeft:false,color:'000000'},o.underline?{underline:{type:UnderlineType.SINGLE,color:'000000'}}:{}));
+      const RA=(text,o={})=>R(text,Object.assign({size:20},o));
+      const pA=(children,o={})=>new Paragraph({children,bidirectional:true,alignment:o.align||AlignmentType.BOTH,spacing:{after:50,line:264}});
+      const pE=(children,o={})=>new Paragraph({children,bidirectional:false,alignment:o.align||AlignmentType.BOTH,spacing:{after:50,line:264}});
+      const B1={style:BorderStyle.SINGLE,size:4,color:'000000'};
+      const cb={top:B1,bottom:B1,left:B1,right:B1};
+      const rows=[]; let cur=null, sig=null;
+      const newRow=()=>{ cur={ar:[],en:[]}; rows.push(cur); };
+      for(const b of BL){
+        if(b.k==='title'){
+          kids.push(new Paragraph({children:[R(b.text,{bold:true,size:30})],bidirectional:true,alignment:AlignmentType.CENTER,spacing:{after:40}}));
+          kids.push(new Paragraph({children:[RE(b.en,{bold:true,size:26})],alignment:AlignmentType.CENTER,spacing:{after:160}}));
+        } else if(b.k==='h'){ newRow(); cur.ar.push(pA([RA(b.text,{bold:true,underline:true})],{align:AlignmentType.CENTER})); cur.en.push(pE([RE(b.en,{bold:true,underline:true})],{align:AlignmentType.CENTER})); }
+        else if(b.k==='p'){ if(!cur) newRow(); cur.ar.push(pA(b.runs.map(([s,bd])=>RA(s,{bold:bd})))); cur.en.push(pE((b.en||[]).map(([s,bd])=>RE(s,{bold:bd})))); }
+        else if(b.k==='sig') sig=b;
+      }
+      const half=CW/2, mg={top:60,bottom:60,left:110,right:110};
+      kids.push(new Table({width:{size:CW,type:WidthType.DXA},columnWidths:[half,half],visuallyRightToLeft:true,
+        rows:rows.map(r=>new TableRow({children:[
+          new TableCell({width:{size:half,type:WidthType.DXA},borders:cb,margins:mg,children:r.ar}),
+          new TableCell({width:{size:half,type:WidthType.DXA},borders:cb,margins:mg,children:r.en})]}))}));
+      if(sig){
+        const sc=(head,headEn,name,nameEn)=>new TableCell({width:{size:half,type:WidthType.DXA},borders:{top:NB,bottom:NB,left:NB,right:NB},children:[
+          new Paragraph({children:[R(head,{bold:true})],bidirectional:true,alignment:AlignmentType.CENTER,spacing:{after:20},keepNext:true}),
+          new Paragraph({children:[RE(headEn,{bold:true,size:22})],alignment:AlignmentType.CENTER,spacing:{after:120},keepNext:true}),
+          new Paragraph({children:has(name)?[R('الاسم / Name: '),R(tx(name),{bold:true})]:[R('الاسم / Name: '+DOTS)],bidirectional:true,alignment:AlignmentType.CENTER,spacing:{after:has(nameEn)?20:120},keepNext:true}),
+          ...(has(nameEn)?[new Paragraph({children:[RE(tx(nameEn),{bold:true,size:22})],alignment:AlignmentType.CENTER,spacing:{after:120},keepNext:true})]:[]),
+          new Paragraph({children:[R('التوقيع / Signature: '+DOTS)],bidirectional:true,alignment:AlignmentType.CENTER,spacing:{after:60}})]});
+        const st=(cells)=>new Table({width:{size:CW,type:WidthType.DXA},columnWidths:[half,half],borders:noB,visuallyRightToLeft:true,rows:[new TableRow({cantSplit:true,children:cells})]});
+        kids.push(new Paragraph({children:[],spacing:{before:240,after:0},keepNext:true}));
+        kids.push(st(sig.cols.map(c=>sc(c.head,c.headEn,c.name,c.nameEn))));
+        if(sig.witnesses){
+          kids.push(new Paragraph({children:[],spacing:{before:160,after:0},keepNext:true}));
+          kids.push(st([sc('الشاهد الأول','First Witness','',''),sc('الشاهد الثاني','Second Witness','','')]));
+        }
+      }
+    }
+    for(const b of (BL.bi?[]:BL)){
       if(b.k==='title') kids.push(para([R(b.text,{bold:true,size:30})],{align:AlignmentType.CENTER,after:200,keepNext:true}));
       else if(b.k==='h') kids.push(new Paragraph({children:[R(b.text,{bold:true,underline:true})],bidirectional:true,alignment:AlignmentType.CENTER,keepNext:true,keepLines:true,spacing:{before:160,after:50}}));
       else if(b.k==='p') kids.push(para(b.runs.map(([s,bd])=>R(s,{bold:bd}))));
@@ -1854,7 +2005,11 @@ const Sale=(function(){
     ['compound','الكمبوند'],['uNo','رقم الوحدة'],['uFloor','الدور'],['uArea','المساحة'],['uRooms','الغرف'],['uBaths','الحمامات'],['uKit','المطبخ'],['uHall','الصالة'],['uLoc','العنوان التفصيلي'],
     ['uShare','الحصة الشائعة'],['ownerDocDate','تاريخ سند الملكية'],
     ['price','الثمن'],['dep','العربون / المقدم'],['deadline','مهلة سداد الباقي'],['pen','الشرط الجزائي'],['fullPaid','تم سداد كامل الثمن'],
-    ['court','المحكمة المختصة'],['witnesses','خانات الشهود']
+    ['court','المحكمة المختصة'],['witnesses','خانات الشهود'],
+    ['lang','لغة العقد (ar / bi)'],['courtEn','المحكمة بالإنجليزي'],
+    ['sNameEn','اسم البائع بالإنجليزي'],['sNatEn','جنسية البائع بالإنجليزي'],['sAddrEn','عنوان البائع بالإنجليزي'],
+    ['bNameEn','اسم المشتري بالإنجليزي'],['bNatEn','جنسية المشتري بالإنجليزي'],['bAddrEn','عنوان المشتري بالإنجليزي'],
+    ['compoundEn','الكمبوند بالإنجليزي'],['uFloorEn','الدور بالإنجليزي'],['uLocEn','العنوان التفصيلي بالإنجليزي'],['deadlineEn','مهلة السداد بالإنجليزي']
   ];
   const TYPE_BY_LABEL={}; Object.entries(TYPES).forEach(([k,v])=>{ TYPE_BY_LABEL[normAr(v.label)]=k; TYPE_BY_LABEL[normAr(k)]=k; });
   TYPE_BY_LABEL[normAr('ابتدائي')]='ibtidai'; TYPE_BY_LABEL[normAr('نهائي')]='nihai'; TYPE_BY_LABEL[normAr('وعد')]='waad';
